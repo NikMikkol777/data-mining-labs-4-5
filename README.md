@@ -1,10 +1,35 @@
-﻿# Интеллектуальный анализ данных · лабораторные работы №4 и №5
+# Интеллектуальный анализ данных
 
-| Работа | Данные | Задача |
+Две лабораторные работы о закономерностях в данных. В №4 ищем признаки банковского контакта, которые часто встречаются вместе. В №5 проверяем, помогает ли история покупок предсказать товар в следующем чеке.
+
+| Лабораторная | Выборка | Расчёты и результаты |
 | --- | --- | --- |
-| [№4. Ассоциативные правила](notebooks/04_association_rules.ipynb) | Bank Marketing | Поиск частых наборов и правил с помощью Apriori и FP-Growth |
-| [№5. Анализ последовательностей](notebooks/05_sequence_analysis.ipynb) | Online Retail | Поиск последовательностей покупок, сравнение AprioriAll и PrefixSpan, прогноз следующего товара |
+| **№4 · Ассоциативные правила** | Bank Marketing · 41 188 контактов | [Ноутбук](notebooks/04_association_rules.ipynb) · [Отчёт по 7 заданиям](report/04_association_rules.md) |
+| **№5 · Анализ последовательностей** | Online Retail · 16 606 британских чеков | [Ноутбук](notebooks/05_sequence_analysis.ipynb) · [Отчёт по 5 заданиям](report/05_sequence_analysis.md) |
 
-Таблицы, графики и выводы уже сохранены в ноутбуках. Для повторного запуска используйте Python 3.12 и Java 25. Установите зависимости командой `python -m pip install jupyterlab pandas numpy matplotlib networkx openpyxl`, запустите `jupyter lab` из корня репозитория и откройте нужный ноутбук. Для запуска SPMF команда `java` должна быть доступна в PATH.
+## Что получилось
 
-Банковская выборка — [UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing). Источник британских чеков — [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail). Преобразование исходных покупок в приложенный CSV описано в №5. Для сравнения алгоритмов используется [SPMF 2.68](https://github.com/philfv9/spmf-software/releases/tag/2.68).
+**Банковские кампании.** После успеха в предыдущей кампании вклад оформили в 65,1% контактов. По всей выборке доля составила 11,3%. [Разбор правил](report/04_association_rules.md)
+
+**Повторные покупки.** На 1 536 тестовых клиентах рекомендация по истории дала 225 попаданий, а рекомендация самого популярного товара — 135. Разница в точности составила 5,86 п.п. [Проверка прогноза](report/05_sequence_analysis.md)
+
+## Структура
+
+- [data/](data/) — банковская выборка, подготовленные чеки, справочник товаров и библиотека SPMF.
+- [notebooks/](notebooks/) — выполненные Jupyter Notebook с пояснениями перед кодом.
+- [report/](report/) — краткие отчёты с графиками и выводами по каждому заданию.
+
+## Как повторить расчёты
+
+Использовались Python 3.12 и Java 25. Для сравнения с PrefixSpan в №5 команда `java` должна быть доступна в PATH. Выполните в корне репозитория:
+
+```bash
+python -m pip install jupyterlab pandas numpy matplotlib networkx openpyxl
+jupyter lab
+```
+
+Откройте нужный файл в папке `notebooks` и выполните ячейки по порядку. Таблицы и графики уже сохранены и доступны для чтения на GitHub.
+
+## Источники
+
+[UCI · Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) · [UCI · Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) · [SPMF 2.68](https://github.com/philfv9/spmf-software/releases/tag/2.68)
