@@ -19,17 +19,3 @@
 - [notebooks/](notebooks/) — выполненные Jupyter Notebook с пояснениями перед кодом.
 - [report/](report/) — краткие отчёты с графиками и выводами по каждому заданию.
 
-## Как повторить расчёты
-
-Использовались Python 3.12 и Java 25. Для сравнения с PrefixSpan в №5 команда `java` должна быть доступна в PATH. Выполните в корне репозитория:
-
-```bash
-python -m pip install jupyterlab pandas numpy matplotlib networkx openpyxl
-jupyter lab
-```
-
-Откройте нужный файл в папке `notebooks` и выполните ячейки по порядку. Таблицы и графики уже сохранены и доступны для чтения на GitHub.
-
-## Источники
-
-[UCI · Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing) · [UCI · Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) · [SPMF 2.68](https://github.com/philfv9/spmf-software/releases/tag/2.68)
